@@ -4650,6 +4650,12 @@
   </style>
   <style>
     /* ---------- Lite redesign layer ---------- */
+    /* Desktop density: render at 75% so 100% browser zoom looks like the 75% preview.
+       Phones and small tablets keep full size. vh-based heights are divided back out. */
+    @media (min-width: 1024px) {
+      html { zoom: .75; }
+      .auth { min-height: calc(100vh / .75 - 71px); }
+    }
     body {
       font-family: var(--f-body);
       font-size: 15.5px;
