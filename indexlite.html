@@ -5431,6 +5431,7 @@
       ['Apa saja syarat untuk menyewa?', 'Akun terverifikasi dengan KTM aktif (mahasiswa) atau KTP, lalu bayar biaya sewa dan deposit. Verifikasi cukup sekali saat daftar.'],
       ['Berapa deposit dan kapan dikembalikan?', 'Deposit tergantung alat, mulai Rp30.000 untuk mini tripod sampai Rp1.000.000 untuk kamera full frame. Dikembalikan maksimal 1×24 jam setelah alat dicek lengkap.'],
       ['Bagaimana kalau saya terlambat mengembalikan?', 'Kami kirim pengingat sehari sebelum batas waktu. Jika terlambat, denda 10% tarif harian per jam dipotong dari deposit, maksimal 150% tarif harian per hari.'],
+      ['Bagaimana kalau alat rusak atau hilang saat disewa?', 'Staf mengecek kondisi alat saat pengembalian. Pemakaian wajar tidak dikenakan biaya. Jika ada kerusakan akibat kelalaian, biaya perbaikan sesuai estimasi servis resmi dipotong dari deposit (jika melebihi deposit, selisihnya ditagihkan ke penyewa). Alat yang hilang diganti senilai harga pasar.'],
       ['Bisa batal atau ubah jadwal?', 'Bisa. Batal lebih dari 24 jam sebelum jadwal ambil, dana kembali penuh. Kurang dari 24 jam, dana kembali 50%.'],
     ];
     const TERMS = [
@@ -5438,7 +5439,7 @@
       ['Deposit keamanan', 'Deposit dibayar bersama biaya sewa dan dikembalikan maksimal 1×24 jam setelah alat dicek dan dinyatakan lengkap.'],
       ['Pengambilan & pengembalian', 'Semua alat diambil dan dikembalikan di toko. Waktu dan daftar alat tercatat di pesananmu sebagai bukti serah terima.'],
       ['Keterlambatan', 'Denda 10% dari tarif harian per jam keterlambatan, maksimal 150% tarif harian untuk setiap hari keterlambatan. Denda dipotong dari deposit.'],
-      ['Kerusakan & kehilangan', 'Kerusakan akibat pemakaian ditanggung penyewa sesuai biaya servis resmi. Alat yang hilang diganti senilai harga pasar.'],
+      ['Kerusakan & kehilangan', 'Pemakaian wajar tidak dikenakan biaya. Kerusakan akibat kelalaian penyewa ditanggung sesuai biaya servis resmi dan dipotong langsung dari deposit (selisihnya ditagihkan jika melebihi deposit). Alat yang hilang diganti senilai harga pasar.'],
       ['Pembatalan', 'Batal lebih dari 24 jam sebelum jadwal ambil: dana kembali 100%. Kurang dari 24 jam: dana kembali 50%.'],
     ];
     const STORE = { name: 'Media Equipment Rental · Kertajaya', addr: 'Jl. Kertajaya Indah No. 45, Sukolilo, Surabaya 60116', hours: ['Senin–Sabtu 08.00–21.00', 'Minggu 10.00–18.00'], wa: '0812-3456-7890', email: 'halo@mediarental.id', ig: '@mediarental.sby' };
@@ -5716,12 +5717,13 @@
   </div></section>
 
   <section class="lh-sec lh-alt"><div class="wrap lh-need">
-    <div><h2>Yang perlu kamu siapkan</h2><p class="muted">Empat hal ini berlaku untuk semua penyewaan.</p></div>
+    <div><h2>Yang perlu kamu siapkan</h2><p class="muted">Lima hal ini berlaku untuk semua penyewaan.</p></div>
     <dl>
       <div><dt>${ic('shield', 'sm')} Identitas</dt><dd>KTM aktif (mahasiswa) atau KTP. Bawa yang asli saat ambil pertama kali.</dd></div>
       <div><dt>${ic('wallet', 'sm')} Deposit</dt><dd>Mulai Rp30.000, tergantung alat. Dibayar bersama sewa dan dikembalikan setelah alat dicek.</dd></div>
       <div><dt>${ic('store', 'sm')} Lokasi</dt><dd>${STORE.addr}. ${STORE.hours.join(', ')}.</dd></div>
       <div><dt>${ic('clock', 'sm')} Terlambat</dt><dd>Denda 10% tarif harian per jam, dipotong dari deposit. Pengingat dikirim H-1.</dd></div>
+      <div><dt>${ic('alert', 'sm')} Kerusakan</dt><dd>Dicek saat kembali. Pemakaian wajar gratis; biaya servis resmi akibat kelalaian dipotong dari deposit.</dd></div>
     </dl>
   </div></section>
 
@@ -6020,6 +6022,10 @@
   <section class="sec" style="padding-bottom:0">
     <div class="card card-pad"><h3 style="font-size:20px;margin-bottom:16px">Denda keterlambatan</h3>
       <table class="fee-table"><tr><td>Per jam keterlambatan</td><td>10% tarif harian</td></tr><tr><td>Maksimal per hari</td><td>150% tarif harian</td></tr><tr><td>Contoh: Sony A6400 telat 3 jam</td><td>${rp(150000 * 0.3)}</td></tr><tr><td>Dipotong dari</td><td>Deposit</td></tr></table></div>
+  </section>
+  <section class="sec" style="padding-bottom:0">
+    <div class="card card-pad"><h3 style="font-size:20px;margin-bottom:16px">Panduan kerusakan &amp; kehilangan</h3>
+      <table class="fee-table"><tr><td>Pengecekan saat kembali</td><td>Staf memeriksa kelengkapan &amp; kondisi fisik/fungsi alat di meja pengembalian</td></tr><tr><td>Pemakaian wajar</td><td>Gratis (goresan halus atau debu normal tidak dikenakan biaya)</td></tr><tr><td>Kerusakan akibat kelalaian</td><td>Sesuai biaya servis resmi, dipotong langsung dari deposit</td></tr><tr><td>Jika biaya melebihi deposit</td><td>Selisih kekurangan ditagihkan ke penyewa</td></tr><tr><td>Alat atau kelengkapan hilang</td><td>Diganti senilai harga pasar</td></tr></table></div>
   </section>
 </div>`;
 
