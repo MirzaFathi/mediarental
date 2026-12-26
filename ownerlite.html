@@ -362,10 +362,13 @@
   .inp:focus { box-shadow: none; border-color: var(--ink); }
   .seg button.on { box-shadow: none; outline: 1px solid var(--line); }
   #tip { box-shadow: none; }
+  .modal-back { position: fixed; inset: 0; background: rgba(5, 10, 25, .55); display: grid; place-items: center; z-index: 120; padding: 20px }
+  .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px; width: 100%; max-width: 460px; max-height: 85vh; overflow: auto }
 </style>
 </head>
 <body>
 <div id="root"></div>
+<div id="modal"></div>
 <div id="tip" hidden></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
@@ -933,6 +936,7 @@ PAGES.reports = () => {
 
 /* ---------- Actions ---------- */
 const A = {
+  closeModal: () => { $('#modal').innerHTML = ''; },
   logout: () => { S.staff = null; save(); render(); },
   resetDemo: () => { try { localStorage.removeItem(OWNER_KEY); localStorage.removeItem(RENTER_KEY); } catch (e) {} location.reload(); },
   openHandover: d => { S.hTab = 'scan'; S.h = { mode: d.mode, code: d.code, phase: 'idle', found: [], scenario: 'normal', alien: null }; go('handover'); },
@@ -1003,10 +1007,24 @@ window.addEventListener('storage', e => {
   const typing = /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
   if (!typing && S.h.phase !== 'scanning' && S.staff) render();
 });
+function showDisclaimer() {
+  $('#modal').innerHTML = `<div class="modal-back" role="dialog" aria-modal="true" aria-labelledby="disc-title"><div class="modal">
+    <span class="pill pill-accent" style="margin-bottom:10px">${ic('info')} Prototipe</span>
+    <h3 id="disc-title" style="font-size:19px;margin:0 0 8px">Catatan Uji Coba (Owner)</h3>
+    <ul style="margin:0 0 18px 18px;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.5;color:var(--ink-2)">
+      <li><b>Simulasi lokal:</b> Semua data pesanan, inventaris, dan pemindaian RFID hanya tersimpan di browser (<code>localStorage</code>).</li>
+      <li><b>Yang bisa dicoba:</b> Scan RFID keluar/masuk (termasuk skenario alat kurang &amp; tag asing), cek kerusakan &amp; potong deposit, ubah status unit ke <i>Servis</i>, dan verifikasi KTM/KTP.</li>
+      <li><b>Terhubung ke Penyewa:</b> Perubahan di sini langsung tersinkronisasi dengan tab <b>User Side</b> (<code>indexlite</code>) di browser yang sama.</li>
+    </ul>
+    <button class="btn btn-navy btn-block" style="width:100%" data-act="closeModal">Tutup</button>
+  </div></div>`;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').innerHTML) A.closeModal(); });
 load();
 const START = NAV.map(n => n[0]);
 if (START.includes(location.hash.slice(1))) S.page = location.hash.slice(1);
 render();
+showDisclaimer();
 </script>
 </body>
 </html>

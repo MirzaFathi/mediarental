@@ -6656,9 +6656,23 @@
       document.querySelectorAll('[data-cd]').forEach(el => { const left = +el.dataset.cd - Date.now(); el.textContent = el.dataset.fmt === 'ms' ? ms2(left) : hms(left); });
     }, 1000);
 
+    function showDisclaimer() {
+      $('#modal').innerHTML = `<div class="modal-back" role="dialog" aria-modal="true" aria-labelledby="disc-title"><div class="modal" style="text-align:left;max-width:500px;max-height:85vh;overflow:auto">
+        <span class="pill pill-accent" style="margin-bottom:10px">${ic('info', 'sm')} Prototipe</span>
+        <h3 id="disc-title" style="font-size:22px;margin-bottom:10px">Catatan Uji Coba</h3>
+        <ul style="margin:0 0 20px 20px;padding:0;display:grid;gap:10px;font-size:15.5px;line-height:1.55;color:var(--ink-2)">
+          <li><b>Simulasi lokal:</b> Semua data &amp; transaksi hanya tersimpan di browser (<code>localStorage</code>), belum terhubung ke server.</li>
+          <li><b>Yang bisa dicoba:</b> Katalog &amp; kalender stok, Asisten Rekomendasi, Checkout pakai akun demo hingga QR booking, serta panduan aturan denda/kerusakan.</li>
+          <li><b>Terhubung ke Owner:</b> Pesanan baru otomatis muncul di tab <b>Panel Owner</b> (<code>ownerlite</code>) di browser yang sama.</li>
+        </ul>
+        <button class="btn btn-navy btn-block" data-act="closeModal">Tutup</button>
+      </div></div>`;
+    }
+
     const START = { katalog: 'catalog', rekomendasi: 'reco', paket: 'packages', 'cara-kerja': 'how' };
     renderFoot();
     go(START[location.hash.slice(1)] || 'home');
+    showDisclaimer();
   </script>
 </body>
 
